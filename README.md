@@ -83,12 +83,19 @@ ClimbToHeaven/
 ## Features Implemented
 
 ✅ Tower shooting mechanics
+
 ✅ Enemy spawning and AI
+
 ✅ Wave system
+
 ✅ Soul collection
+
 ✅ Upgrade system (Health, Damage, Multi-shot)
+
 ✅ UI (HUD, upgrade menu, results screen)
+
 ✅ Collision detection
+
 ✅ Visual feedback (damage flash)
 
 ## Future Enhancements
