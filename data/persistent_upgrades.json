@@ -16,11 +16,11 @@
 	},
 	"max_health": {
 	  "name": "Max Health",
-	  "description": "Increases starting health by 1 per level",
+	  "description": "Increases starting health by 10 per level",
 	  "max_level": 10,
 	  "base_cost": 8,
 	  "cost_increase_per_level": 4,
-	  "value_per_level": 1,
+	  "value_per_level": 10,
 	  "value_type": "additive",
 	  "icon": "heart"
 	},
@@ -46,21 +46,21 @@
 	},
 	"projectile_size": {
 	  "name": "Projectile Size",
-	  "description": "Increases projectile size by 1% per level",
+	  "description": "Increases projectile size by 10% per level",
 	  "max_level": 10,
 	  "base_cost": 6,
 	  "cost_increase_per_level": 3,
-	  "value_per_level": 0.01,
+	  "value_per_level": 0.10,
 	  "value_type": "multiplier",
 	  "icon": "size"
 	},
 	"projectile_speed": {
 	  "name": "Projectile Speed",
-	  "description": "Increases projectile speed by 2% per level",
+	  "description": "Increases projectile speed by 5% per level",
 	  "max_level": 10,
 	  "base_cost": 7,
 	  "cost_increase_per_level": 4,
-	  "value_per_level": 0.02,
+	  "value_per_level": 0.05,
 	  "value_type": "multiplier",
 	  "icon": "speed"
 	},

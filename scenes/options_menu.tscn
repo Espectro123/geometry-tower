@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://options_menu_scene"]
 
-[ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_options_menu"]
+[ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_options"]
 
 [node name="OptionsMenu" type="Control"]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_options_menu")
+script = ExtResource("1_options")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -18,7 +18,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.1, 0.1, 0.15, 1)
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="BackgroundGradient" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.1, 0.25, 0.5)
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -27,101 +36,122 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 50
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_constants/separation = 30
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Header" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0.8, 0.6, 0.2, 0.5)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 48
-text = "Options"
+text = "OPTIONS"
 horizontal_alignment = 1
 
-[node name="Spacer1" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header"]
 layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "Configure game settings"
+horizontal_alignment = 1
 
-[node name="MasterVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MasterVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Master Volume"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MasterVolume"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MasterVolume"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-max_value = 100.0
-step = 1.0
-value = 80.0
-
-[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/MasterVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "80%"
-
-[node name="MusicVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MusicVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Music Volume"
-
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/MusicVolume"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-max_value = 100.0
-step = 1.0
-value = 70.0
-
-[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/MusicVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "70%"
-
-[node name="SFXVolume" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SFXVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "SFX Volume"
-
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/SFXVolume"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-max_value = 100.0
-step = 1.0
-value = 80.0
-
-[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/SFXVolume"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "80%"
-
-[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(300, 60)
+[node name="OptionsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 32
-text = "Back"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="WindowModeSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/WindowModeSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🖥 Window Mode"
+
+[node name="FullscreenCheckbox" type="CheckBox" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/WindowModeSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Fullscreen"
+
+[node name="Separator1" type="HSeparator" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AudioSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🔊 Audio (Coming Soon)"
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "Audio settings will be available in a future update"
+autowrap_mode = 3
+
+[node name="Separator2" type="HSeparator" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GameSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/GameSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚙ Game Settings (Coming Soon)"
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/GameSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "Additional game settings will be available in a future update"
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Footer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← BACK TO MENU"

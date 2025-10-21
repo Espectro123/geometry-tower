@@ -18,7 +18,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.1, 0.1, 0.15, 1)
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="BackgroundGradient" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.1, 0.25, 0.5)
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -27,90 +36,240 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 20
+theme_override_constants/separation = 40
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Header" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Select Difficulty"
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0.8, 0.6, 0.2, 0.5)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 56
+text = "SELECT DIFFICULTY"
 horizontal_alignment = 1
 
-[node name="Spacer1" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header"]
 layout_mode = 2
-
-[node name="EasyButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(400, 70)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Easy"
-
-[node name="EasyDescription" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Relaxed pace, cheaper upgrades, more health"
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Choose your challenge level"
 horizontal_alignment = 1
 
-[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 10)
+[node name="DifficultyCards" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="EasyCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/DifficultyCards"]
+custom_minimum_size = Vector2(250, 400)
 layout_mode = 2
 
-[node name="NormalButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(400, 70)
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Normal"
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="NormalDescription" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Balanced difficulty for standard gameplay"
+theme_override_constants/separation = 15
+
+[node name="Icon" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "🌱"
 horizontal_alignment = 1
 
-[node name="Spacer3" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 10)
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer/VBoxContainer"]
 layout_mode = 2
-
-[node name="HardButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(400, 70)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Hard"
-
-[node name="HardDescription" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Fast enemies, expensive upgrades - 2x Soul Rewards!"
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 32
+text = "EASY"
 horizontal_alignment = 1
 
-[node name="Spacer4" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 10)
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Perfect for beginners
+Slower enemies
+More starting health"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectButton" type="Button" parent="MarginContainer/VBoxContainer/DifficultyCards/EasyCard/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT"
+
+[node name="NormalCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/DifficultyCards"]
+custom_minimum_size = Vector2(250, 400)
 layout_mode = 2
 
-[node name="InsaneButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(400, 70)
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Insane"
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="InsaneDescription" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Extreme challenge - 3x Soul Rewards for the brave!"
+theme_override_constants/separation = 15
+
+[node name="Icon" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "⚔"
 horizontal_alignment = 1
 
-[node name="Spacer5" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "NORMAL"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balanced experience
+Standard difficulty
+Recommended"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectButton" type="Button" parent="MarginContainer/VBoxContainer/DifficultyCards/NormalCard/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT"
+
+[node name="HardCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/DifficultyCards"]
+custom_minimum_size = Vector2(250, 400)
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(300, 50)
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 24
-text = "Back"
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Icon" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "🔥"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+text = "HARD"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "For skilled players
+Faster spawns
+More enemies"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectButton" type="Button" parent="MarginContainer/VBoxContainer/DifficultyCards/HardCard/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT"
+
+[node name="InsaneCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/DifficultyCards"]
+custom_minimum_size = Vector2(250, 400)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Icon" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "💀"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+text = "INSANE"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Extreme challenge
+Relentless waves
+For experts only!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectButton" type="Button" parent="MarginContainer/VBoxContainer/DifficultyCards/InsaneCard/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT"
+
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Footer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← BACK"

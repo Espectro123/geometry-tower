@@ -36,6 +36,11 @@ func _ready():
 	GameManager.start_new_game()
 	GeometryManager.reset_geometries()
 	
+	# IMPORTANT: Update tower with the new max health after persistent upgrades are applied
+	tower.max_health = GameManager.tower_max_health
+	tower.current_health = tower.max_health
+	tower.health_changed.emit(tower.current_health, tower.max_health)
+	
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	
 	tower.tower_destroyed.connect(_on_tower_destroyed)
@@ -248,6 +253,7 @@ func _on_souls_changed(new_souls: int):
 
 func update_ui():
 	ui.update_souls(GameManager.total_souls)
+	ui.update_health(tower.current_health, tower.max_health)
 	update_upgrade_buttons()
 
 func update_upgrade_buttons():

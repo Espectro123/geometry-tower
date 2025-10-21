@@ -1,108 +1,78 @@
 extends Control
 
-@onready var master_slider = $MarginContainer/VBoxContainer/MasterVolume/HSlider
-@onready var master_value_label = $MarginContainer/VBoxContainer/MasterVolume/ValueLabel
-@onready var music_slider = $MarginContainer/VBoxContainer/MusicVolume/HSlider
-@onready var music_value_label = $MarginContainer/VBoxContainer/MusicVolume/ValueLabel
-@onready var sfx_slider = $MarginContainer/VBoxContainer/SFXVolume/HSlider
-@onready var sfx_value_label = $MarginContainer/VBoxContainer/SFXVolume/ValueLabel
-@onready var back_btn = $MarginContainer/VBoxContainer/BackButton
-
-# Audio bus indices
-const MASTER_BUS = 0
-const MUSIC_BUS = 1
-const SFX_BUS = 2
+@onready var fullscreen_checkbox = $MarginContainer/VBoxContainer/OptionsPanel/MarginContainer/VBoxContainer/WindowModeSection/FullscreenCheckbox
+@onready var options_panel = $MarginContainer/VBoxContainer/OptionsPanel
+@onready var back_button = $MarginContainer/VBoxContainer/Footer/BackButton
 
 func _ready():
-	# Create audio buses if they don't exist
-	_setup_audio_buses()
-	
-	# Load saved volumes or use defaults
-	var master_volume = _load_volume("master_volume", 0.8)
-	var music_volume = _load_volume("music_volume", 0.7)
-	var sfx_volume = _load_volume("sfx_volume", 0.8)
-	
-	# Set slider values (0-100)
-	master_slider.value = master_volume * 100
-	music_slider.value = music_volume * 100
-	sfx_slider.value = sfx_volume * 100
-	
-	# Apply volumes
-	_apply_volume(MASTER_BUS, master_volume)
-	_apply_volume(MUSIC_BUS, music_volume)
-	_apply_volume(SFX_BUS, sfx_volume)
-	
-	# Update labels
-	_update_label(master_value_label, master_volume)
-	_update_label(music_value_label, music_volume)
-	_update_label(sfx_value_label, sfx_volume)
-	
 	# Connect signals
-	master_slider.value_changed.connect(_on_master_volume_changed)
-	music_slider.value_changed.connect(_on_music_volume_changed)
-	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
-	back_btn.pressed.connect(_on_back_pressed)
+	fullscreen_checkbox.toggled.connect(_on_fullscreen_toggled)
+	back_button.pressed.connect(_on_back_pressed)
+	
+	# Set current fullscreen state
+	fullscreen_checkbox.button_pressed = ((DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN) or 
+										   (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN))
+	
+	# Setup UI
+	call_deferred("setup_ui")
 
-func _setup_audio_buses():
-	# Ensure we have the required audio buses
-	if AudioServer.bus_count < 3:
-		# Add Music bus if it doesn't exist
-		if AudioServer.get_bus_index("Music") == -1:
-			AudioServer.add_bus(1)
-			AudioServer.set_bus_name(1, "Music")
-		
-		# Add SFX bus if it doesn't exist
-		if AudioServer.get_bus_index("SFX") == -1:
-			AudioServer.add_bus(2)
-			AudioServer.set_bus_name(2, "SFX")
+func setup_ui():
+	style_panel()
+	style_button()
+	animate_entrance()
 
-func _on_master_volume_changed(value: float):
-	var volume = value / 100.0
-	_apply_volume(MASTER_BUS, volume)
-	_update_label(master_value_label, volume)
-	_save_volume("master_volume", volume)
+func style_panel():
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color(0.15, 0.15, 0.25, 0.95)
+	style.corner_radius_top_left = 15
+	style.corner_radius_top_right = 15
+	style.corner_radius_bottom_left = 15
+	style.corner_radius_bottom_right = 15
+	style.border_width_left = 3
+	style.border_width_top = 3
+	style.border_width_right = 3
+	style.border_width_bottom = 3
+	style.border_color = Color(0.4, 0.4, 0.6, 1)
+	options_panel.add_theme_stylebox_override("panel", style)
 
-func _on_music_volume_changed(value: float):
-	var volume = value / 100.0
-	_apply_volume(MUSIC_BUS, volume)
-	_update_label(music_value_label, volume)
-	_save_volume("music_volume", volume)
+func style_button():
+	var normal = StyleBoxFlat.new()
+	normal.bg_color = Color(0.2, 0.4, 0.7, 0.9)
+	normal.corner_radius_top_left = 10
+	normal.corner_radius_top_right = 10
+	normal.corner_radius_bottom_left = 10
+	normal.corner_radius_bottom_right = 10
+	normal.border_width_left = 2
+	normal.border_width_top = 2
+	normal.border_width_right = 2
+	normal.border_width_bottom = 2
+	normal.border_color = Color(0.3, 0.6, 1, 1)
+	
+	var hover = normal.duplicate()
+	hover.bg_color = Color(0.25, 0.5, 0.8, 1)
+	
+	var pressed = normal.duplicate()
+	pressed.bg_color = Color(0.15, 0.3, 0.6, 1)
+	
+	back_button.add_theme_stylebox_override("normal", normal)
+	back_button.add_theme_stylebox_override("hover", hover)
+	back_button.add_theme_stylebox_override("pressed", pressed)
 
-func _on_sfx_volume_changed(value: float):
-	var volume = value / 100.0
-	_apply_volume(SFX_BUS, volume)
-	_update_label(sfx_value_label, volume)
-	_save_volume("sfx_volume", volume)
+func animate_entrance():
+	options_panel.modulate.a = 0
+	options_panel.position.y = 30
+	
+	var tween = create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.parallel().tween_property(options_panel, "modulate:a", 1.0, 0.5)
+	tween.parallel().tween_property(options_panel, "position:y", 0, 0.5)
 
-func _apply_volume(bus_idx: int, volume: float):
-	# Convert linear volume (0-1) to decibels
-	if volume <= 0:
-		AudioServer.set_bus_mute(bus_idx, true)
+func _on_fullscreen_toggled(button_pressed: bool):
+	if button_pressed:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
-		AudioServer.set_bus_mute(bus_idx, false)
-		var db = linear_to_db(volume)
-		AudioServer.set_bus_volume_db(bus_idx, db)
-
-func _update_label(label: Label, volume: float):
-	label.text = "%d%%" % int(volume * 100)
-
-func _save_volume(key: String, volume: float):
-	var config = ConfigFile.new()
-	var err = config.load("user://settings.cfg")
-	if err != OK and err != ERR_FILE_NOT_FOUND:
-		print("Error loading settings: ", err)
-		return
-	
-	config.set_value("audio", key, volume)
-	config.save("user://settings.cfg")
-
-func _load_volume(key: String, default: float) -> float:
-	var config = ConfigFile.new()
-	var err = config.load("user://settings.cfg")
-	if err != OK:
-		return default
-	
-	return config.get_value("audio", key, default)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 func _on_back_pressed():
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

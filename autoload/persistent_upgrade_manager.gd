@@ -110,6 +110,8 @@ func purchase_upgrade(upgrade_id: String) -> bool:
 	# Save data
 	save_persistent_data()
 	
+	print("Purchased upgrade: ", upgrade_id, " to level ", upgrade_levels[upgrade_id])
+	
 	return true
 
 func reset_all_upgrades():
@@ -158,6 +160,7 @@ func add_souls_from_run(run_souls: int, victory: bool):
 	
 	var souls_to_add = int(run_souls * multiplier)
 	add_persistent_souls(souls_to_add)
+	print("Added ", souls_to_add, " persistent souls. Total: ", persistent_souls)
 
 # Get total bonus from an upgrade
 func get_upgrade_bonus(upgrade_id: String) -> float:
@@ -181,27 +184,43 @@ func is_unlocked(upgrade_id: String) -> bool:
 
 # Apply persistent upgrades to game
 func apply_persistent_upgrades():
+	print("=== APPLYING PERSISTENT UPGRADES ===")
+	
 	# Fire rate bonus
 	var fire_rate_bonus = get_upgrade_bonus("fire_rate")
 	if fire_rate_bonus > 0:
+		print("Fire Rate Bonus: +", fire_rate_bonus, " (", (fire_rate_bonus * 100), "%)")
 		GameManager.tower_fire_rate += fire_rate_bonus
 	
 	# Max health bonus
 	var health_bonus = get_upgrade_bonus("max_health")
 	if health_bonus > 0:
+		print("Max Health Bonus: +", int(health_bonus), " HP")
 		GameManager.tower_max_health += int(health_bonus)
 	
 	# Base damage bonus
 	var damage_bonus = get_upgrade_bonus("base_damage")
 	if damage_bonus > 0:
+		print("Base Damage Bonus: +", int(damage_bonus))
 		GameManager.projectile_damage += int(damage_bonus)
 	
 	# Starting multishot bonus
 	var multishot_bonus = get_upgrade_bonus("starting_multishot")
 	if multishot_bonus > 0:
+		print("Starting Multishot Bonus: +", int(multishot_bonus), " projectiles")
 		GameManager.projectiles_per_shot += int(multishot_bonus)
 	
-	# Note: Projectile size and speed will be applied when creating projectiles
+	# Log projectile upgrades (applied when creating projectiles)
+	var size_bonus = get_upgrade_bonus("projectile_size")
+	if size_bonus > 0:
+		print("Projectile Size Bonus: +", (size_bonus * 100), "%")
+	
+	var speed_bonus = get_upgrade_bonus("projectile_speed")
+	if speed_bonus > 0:
+		print("Projectile Speed Bonus: +", (speed_bonus * 100), "%")
+	
+	print("Final GameManager.tower_max_health: ", GameManager.tower_max_health)
+	print("=== UPGRADES APPLIED ===")
 
 # Get all upgrade IDs
 func get_all_upgrade_ids() -> Array:
@@ -254,5 +273,8 @@ func load_persistent_data():
 		var loaded_levels = save_data.get("upgrade_levels", {})
 		if loaded_levels is Dictionary:
 			upgrade_levels = loaded_levels
+	
+	print("Loaded persistent upgrades. Souls: ", persistent_souls)
+	print("Upgrade levels: ", upgrade_levels)
 	
 	persistent_souls_changed.emit(persistent_souls)
