@@ -1,0 +1,249 @@
+{
+  "game_constants": {
+	"description": "Core game constants used throughout the project",
+	"version": "1.0"
+  },
+  "tower": {
+	"base_shoot_cooldown": {
+	  "value": 0.5,
+	  "description": "Base time between shots in seconds. Used in tower.gd for shoot_timer. Lower = faster base shooting.",
+	  "unit": "seconds"
+	},
+	"multi_shot_angle_step_degrees": {
+	  "value": 15,
+	  "description": "Degrees between each projectile in multi-shot. Used in tower.gd to calculate spread. 15 degrees gives good visual spread.",
+	  "unit": "degrees"
+	}
+  },
+  "enemy": {
+	"circle_segments": {
+	  "value": 32,
+	  "description": "Number of segments to draw circle enemies. Used in enemy.gd create_circle_polygon(). 32 gives smooth circles without too many vertices.",
+	  "unit": "segments"
+	}
+  },
+  "level": {
+	"spawn_radius": {
+	  "value": 600.0,
+	  "description": "Distance from center where enemies spawn. Used in level_manager.gd spawn_enemy(). Should be outside visible screen.",
+	  "unit": "pixels"
+	}
+  },
+  "projectile": {
+	"default_speed": {
+	  "value": 400.0,
+	  "description": "Base projectile movement speed. Used in projectile.gd. Balanced to feel responsive but not instant.",
+	  "unit": "pixels_per_second"
+	},
+	"default_lifetime": {
+	  "value": 3.0,
+	  "description": "How long projectiles exist before auto-destroying. Used in projectile.gd to prevent infinite projectiles.",
+	  "unit": "seconds"
+	},
+	"default_size": {
+	  "value": 5.0,
+	  "description": "Default visual size of projectiles. Used in projectile.gd. Size 5 with scale multiplier gives good visibility.",
+	  "unit": "pixels"
+	},
+	"sprite_base_scale": {
+	  "value": 10.0,
+	  "description": "Base sprite scale for projectiles. Used in projectile.gd to calculate final scale. Makes 1x1 texture visible.",
+	  "unit": "scale_multiplier"
+	}
+  },
+  "projectile_trajectory": {
+	"wave_amplitude_default": {
+	  "value": 50.0,
+	  "description": "Default amplitude for sine/cosine wave trajectories. Distance projectile deviates from center line. Used in projectile_data.gd.",
+	  "unit": "pixels"
+	},
+	"wave_frequency_default": {
+	  "value": 3.0,
+	  "description": "Default frequency for wave trajectories. Number of oscillations per distance unit. Used in projectile_data.gd.",
+	  "unit": "waves_per_distance"
+	},
+	"wave_frequency_multiplier": {
+	  "value": 0.1,
+	  "description": "Multiplier for wave frequency in trajectory calculations. Used in projectile.gd calculate_sine_wave_movement(). Tunes wave tightness.",
+	  "unit": "multiplier"
+	},
+	"spiral_rate_default": {
+	  "value": 100.0,
+	  "description": "Default spiral expansion rate. How fast spiral grows outward. Used in projectile_data.gd.",
+	  "unit": "pixels_per_second"
+	},
+	"spiral_rotation_speed": {
+	  "value": 5.0,
+	  "description": "Rotation speed for spiral trajectory. Used in projectile.gd calculate_spiral_movement().",
+	  "unit": "radians_per_second"
+	},
+	"homing_strength_default": {
+	  "value": 5.0,
+	  "description": "Default homing strength. How quickly projectile turns toward target. Used in projectile_data.gd. Higher = sharper turns.",
+	  "unit": "turn_rate"
+	},
+	"acceleration_default": {
+	  "value": 100.0,
+	  "description": "Default acceleration/deceleration rate. Used in projectile_data.gd for speed changes.",
+	  "unit": "pixels_per_second_squared"
+	},
+	"deceleration_min_speed": {
+	  "value": 50.0,
+	  "description": "Minimum speed for decelerating projectiles. Prevents complete stop. Used in projectile.gd update_speed().",
+	  "unit": "pixels_per_second"
+	},
+	"pulsing_frequency": {
+	  "value": 5.0,
+	  "description": "Oscillation frequency for pulsing speed. Used in projectile.gd update_speed().",
+	  "unit": "cycles_per_second"
+	},
+	"pulsing_amplitude": {
+	  "value": 0.5,
+	  "description": "Speed variation amplitude for pulsing. 0.5 = varies between 50% and 150% of base speed. Used in projectile.gd.",
+	  "unit": "multiplier"
+	},
+	"zigzag_angle_default": {
+	  "value": 30.0,
+	  "description": "Default zigzag deviation angle. How far projectile deviates left/right. Used in projectile_data.gd.",
+	  "unit": "degrees"
+	},
+	"zigzag_period": {
+	  "value": 0.3,
+	  "description": "Time between zigzag direction changes. Used in projectile.gd calculate_zigzag_movement().",
+	  "unit": "seconds"
+	},
+	"parabola_gravity_strength": {
+	  "value": 200.0,
+	  "description": "Gravity strength for parabolic trajectory. Used in projectile.gd calculate_parabola_movement().",
+	  "unit": "pixels_per_second_squared"
+	}
+  },
+  "projectile_colors": {
+	"linear": {
+	  "value": [1.0, 1.0, 0.0, 1.0],
+	  "description": "Color for linear projectiles (Yellow). Used in tower.gd set_projectile_type_linear().",
+	  "unit": "rgba"
+	},
+	"sine_wave": {
+	  "value": [0.0, 1.0, 1.0, 1.0],
+	  "description": "Color for sine wave projectiles (Cyan). Used in tower.gd set_projectile_type_sine_wave().",
+	  "unit": "rgba"
+	},
+	"cosine_wave": {
+	  "value": [0.68, 0.85, 0.9, 1.0],
+	  "description": "Color for cosine wave projectiles (Light Blue). Used in tower.gd set_projectile_type_cosine_wave().",
+	  "unit": "rgba"
+	},
+	"spiral": {
+	  "value": [1.0, 0.0, 1.0, 1.0],
+	  "description": "Color for spiral projectiles (Magenta). Used in tower.gd set_projectile_type_spiral().",
+	  "unit": "rgba"
+	},
+	"homing": {
+	  "value": [1.0, 0.0, 0.0, 1.0],
+	  "description": "Color for homing projectiles (Red). Used in tower.gd set_projectile_type_homing().",
+	  "unit": "rgba"
+	},
+	"parabola": {
+	  "value": [1.0, 0.65, 0.0, 1.0],
+	  "description": "Color for parabola projectiles (Orange). Used in tower.gd set_projectile_type_parabola().",
+	  "unit": "rgba"
+	},
+	"zigzag": {
+	  "value": [0.0, 1.0, 0.0, 1.0],
+	  "description": "Color for zigzag projectiles (Green). Used in tower.gd set_projectile_type_zigzag().",
+	  "unit": "rgba"
+	},
+	"accelerating": {
+	  "value": [1.0, 1.0, 1.0, 1.0],
+	  "description": "Color for accelerating projectiles (White). Used in tower.gd set_projectile_type_accelerating().",
+	  "unit": "rgba"
+	},
+	"decelerating": {
+	  "value": [0.5, 0.5, 0.5, 1.0],
+	  "description": "Color for decelerating projectiles (Gray). Used in tower.gd set_projectile_type_decelerating().",
+	  "unit": "rgba"
+	},
+	"pulsing": {
+	  "value": [0.5, 0.0, 0.5, 1.0],
+	  "description": "Color for pulsing speed projectiles (Purple). Used in tower.gd set_projectile_type_pulsing().",
+	  "unit": "rgba"
+	}
+  },
+  "upgrades": {
+	"max_fire_rate": {
+	  "value": 4.0,
+	  "description": "Maximum fire rate multiplier. Used in game_manager.gd. 4.0x = 0.125s cooldown = 8 shots/second. Prevents exploit.",
+	  "unit": "multiplier"
+	},
+	"max_multi_shot": {
+	  "value": 10,
+	  "description": "Maximum number of projectiles per shot. Used in game_manager.gd. Prevents screen filling with bullets and performance issues.",
+	  "unit": "projectiles"
+	},
+	"max_health": {
+	  "value": 200,
+	  "description": "Maximum tower health. Used in game_manager.gd. High enough for long runs, not invincible.",
+	  "unit": "hit_points"
+	},
+	"max_damage": {
+	  "value": 50,
+	  "description": "Maximum projectile damage. Used in game_manager.gd. Balanced to not one-shot everything in late game.",
+	  "unit": "damage"
+	},
+	"health_upgrade_cost": {
+	  "value": 5,
+	  "description": "Soul cost for health upgrade. Used in game_manager.gd. Cheap since health is important for survival.",
+	  "unit": "souls"
+	},
+	"damage_upgrade_cost": {
+	  "value": 5,
+	  "description": "Soul cost for damage upgrade. Used in game_manager.gd. Cheap to allow progressive scaling.",
+	  "unit": "souls"
+	},
+	"multi_shot_upgrade_cost": {
+	  "value": 10,
+	  "description": "Soul cost for multi-shot upgrade. Used in game_manager.gd. Expensive since multi-shot is powerful.",
+	  "unit": "souls"
+	},
+	"fire_rate_upgrade_cost": {
+	  "value": 7,
+	  "description": "Soul cost for fire rate upgrade. Used in game_manager.gd. Mid-cost since fire rate is very powerful.",
+	  "unit": "souls"
+	},
+	"health_upgrade_amount": {
+	  "value": 5,
+	  "description": "HP gained per health upgrade. Used in game_manager.gd. Balanced to feel meaningful but require multiple purchases.",
+	  "unit": "hit_points"
+	},
+	"damage_upgrade_amount": {
+	  "value": 1,
+	  "description": "Damage gained per upgrade. Used in game_manager.gd. Linear scaling for predictable damage growth.",
+	  "unit": "damage"
+	},
+	"fire_rate_upgrade_amount": {
+	  "value": 0.25,
+	  "description": "Fire rate multiplier gained per upgrade. Used in game_manager.gd. 0.25 = 25% faster each time.",
+	  "unit": "multiplier"
+	},
+	"multi_shot_upgrade_amount": {
+	  "value": 1,
+	  "description": "Additional projectiles gained per upgrade. Used in game_manager.gd. Linear growth is clearest to understand.",
+	  "unit": "projectiles"
+	}
+  },
+  "ui": {
+	"damage_flash_duration": {
+	  "value": 0.2,
+	  "description": "Duration of red flash when tower takes damage. Used in tower.gd. Short enough to not be annoying, long enough to notice.",
+	  "unit": "seconds"
+	}
+  },
+  "visual": {
+	"enemy_damage_flash_duration": {
+	  "value": 0.2,
+	  "description": "Duration of white flash when enemy takes damage. Used in enemy.gd. Matches tower flash for consistency.",
+	  "unit": "seconds"
+	}
+  }
+}

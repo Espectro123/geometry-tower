@@ -1,0 +1,83 @@
+{
+  "persistent_upgrades": {
+	"description": "Permanent upgrades that persist between runs. Purchased with souls earned from gameplay.",
+	"version": "1.0"
+  },
+  "upgrades": {
+	"fire_rate": {
+	  "name": "Fire Rate",
+	  "description": "Increases tower shooting speed by 5% per level",
+	  "max_level": 10,
+	  "base_cost": 10,
+	  "cost_increase_per_level": 5,
+	  "value_per_level": 0.05,
+	  "value_type": "multiplier",
+	  "icon": "fire"
+	},
+	"max_health": {
+	  "name": "Max Health",
+	  "description": "Increases starting health by 1 per level",
+	  "max_level": 10,
+	  "base_cost": 8,
+	  "cost_increase_per_level": 4,
+	  "value_per_level": 1,
+	  "value_type": "additive",
+	  "icon": "heart"
+	},
+	"base_damage": {
+	  "name": "Base Damage",
+	  "description": "Increases projectile damage by 1 per level (Max 3)",
+	  "max_level": 3,
+	  "base_cost": 15,
+	  "cost_increase_per_level": 10,
+	  "value_per_level": 1,
+	  "value_type": "additive",
+	  "icon": "sword"
+	},
+	"starting_multishot": {
+	  "name": "Starting Multi-Shot",
+	  "description": "Start with additional projectiles per shot (Max 2)",
+	  "max_level": 2,
+	  "base_cost": 25,
+	  "cost_increase_per_level": 15,
+	  "value_per_level": 1,
+	  "value_type": "additive",
+	  "icon": "multishot"
+	},
+	"projectile_size": {
+	  "name": "Projectile Size",
+	  "description": "Increases projectile size by 1% per level",
+	  "max_level": 10,
+	  "base_cost": 6,
+	  "cost_increase_per_level": 3,
+	  "value_per_level": 0.01,
+	  "value_type": "multiplier",
+	  "icon": "size"
+	},
+	"projectile_speed": {
+	  "name": "Projectile Speed",
+	  "description": "Increases projectile speed by 2% per level",
+	  "max_level": 10,
+	  "base_cost": 7,
+	  "cost_increase_per_level": 4,
+	  "value_per_level": 0.02,
+	  "value_type": "multiplier",
+	  "icon": "speed"
+	},
+	"unlock_homing": {
+	  "name": "Homing Projectiles",
+	  "description": "Unlocks homing projectile capability",
+	  "max_level": 1,
+	  "base_cost": 50,
+	  "cost_increase_per_level": 0,
+	  "value_per_level": 1,
+	  "value_type": "unlock",
+	  "icon": "homing"
+	}
+  },
+  "settings": {
+	"save_file_path": "user://persistent_upgrades.save",
+	"souls_gain_on_death_multiplier": 0.5,
+	"souls_gain_on_victory_multiplier": 1.0
+  }
+}

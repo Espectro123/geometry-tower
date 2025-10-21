@@ -1,0 +1,19 @@
+{
+	"name": "Swarm",
+	"health": 1,
+	"speed": 70.0,
+	"attack_damage": 1,
+	"attack_cooldown": 0.5,
+	"souls_worth": 1,
+	"shape": "hexagon",
+	"size": 10.0,
+	"color": {
+		"r": 0.8,
+		"g": 0.2,
+		"b": 0.8,
+		"a": 1.0
+	},
+	"death_sound": "",
+	"description": "Weak but attacks quickly",
+	"min_wave": 1
+}

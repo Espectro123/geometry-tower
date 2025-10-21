@@ -1,0 +1,38 @@
+{
+	"config_name": "Insane Mode",
+	"description": "Extreme difficulty for masochists",
+	
+	"spawn_settings": {
+		"base_spawn_interval": 1.0,
+		"spawn_speedup_per_wave": 0.1,
+		"min_spawn_interval": 0.2,
+		"base_enemy_count": 20,
+		"enemy_count_increase_per_wave": 10
+	},
+	
+	"enemy_settings": {
+		"global_speed_multiplier": 1.5,
+		"speed_increase_per_wave": 10.0
+	},
+	
+	"upgrade_costs": {
+		"health_upgrade_cost": 10,
+		"damage_upgrade_cost": 10,
+		"fire_rate_upgrade_cost": 15,
+		"multi_shot_upgrade_cost": 20
+	},
+	
+	"tower_settings": {
+		"starting_health": 5
+	},
+	
+	"reward_settings": {
+		"soul_multiplier": 3.0
+	},
+	
+	"geometry_settings": {
+		"geometries_enabled": true,
+		"geometry_frequency": 1,
+		"geometry_multiplier": 3.0
+	}
+}

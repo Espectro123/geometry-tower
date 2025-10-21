@@ -1,0 +1,19 @@
+{
+	"name": "Runner",
+	"health": 1,
+	"speed": 100.0,
+	"attack_damage": 1,
+	"attack_cooldown": 1.0,
+	"souls_worth": 1,
+	"shape": "triangle",
+	"size": 12.0,
+	"color": {
+		"r": 1.0,
+		"g": 0.7,
+		"b": 0.2,
+		"a": 1.0
+	},
+	"death_sound": "",
+	"description": "Fast but fragile enemy",
+	"min_wave": 1
+}

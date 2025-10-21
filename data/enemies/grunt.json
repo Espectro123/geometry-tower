@@ -1,0 +1,19 @@
+{
+	"name": "Grunt",
+	"health": 2,
+	"speed": 50.0,
+	"attack_damage": 1,
+	"attack_cooldown": 1.0,
+	"souls_worth": 1,
+	"shape": "circle",
+	"size": 15.0,
+	"color": {
+		"r": 1.0,
+		"g": 0.2,
+		"b": 0.2,
+		"a": 1.0
+	},
+	"death_sound": "",
+	"description": "Basic enemy with balanced stats",
+	"min_wave": 1
+}

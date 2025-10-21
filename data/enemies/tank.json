@@ -1,0 +1,19 @@
+{
+	"name": "Tank",
+	"health": 5,
+	"speed": 30.0,
+	"attack_damage": 2,
+	"attack_cooldown": 1.5,
+	"souls_worth": 3,
+	"shape": "square",
+	"size": 20.0,
+	"color": {
+		"r": 0.6,
+		"g": 0.1,
+		"b": 0.1,
+		"a": 1.0
+	},
+	"death_sound": "",
+	"description": "Slow but tough with high damage",
+	"min_wave": 1
+}

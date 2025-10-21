@@ -1,0 +1,38 @@
+{
+	"config_name": "Easy Mode",
+	"description": "Relaxed difficulty for beginners",
+	
+	"spawn_settings": {
+		"base_spawn_interval": 3.0,
+		"spawn_speedup_per_wave": 0.03,
+		"min_spawn_interval": 1.0,
+		"base_enemy_count": 8,
+		"enemy_count_increase_per_wave": 3
+	},
+	
+	"enemy_settings": {
+		"global_speed_multiplier": 0.8,
+		"speed_increase_per_wave": 3.0
+	},
+	
+	"upgrade_costs": {
+		"health_upgrade_cost": 3,
+		"damage_upgrade_cost": 3,
+		"fire_rate_upgrade_cost": 5,
+		"multi_shot_upgrade_cost": 7
+	},
+	
+	"tower_settings": {
+		"starting_health": 15
+	},
+	
+	"reward_settings": {
+		"soul_multiplier": 1.0
+	},
+	
+	"geometry_settings": {
+		"geometries_enabled": true,
+		"geometry_frequency": 5,
+		"geometry_multiplier": 1.0
+	}
+}
